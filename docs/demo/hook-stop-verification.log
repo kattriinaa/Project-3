@@ -1,0 +1,17 @@
+$ # Агент додав features/checkout.feature і намагається завершити задачу (Stop → run_affected_tests.py)
+[run_affected_tests] Верифікація НЕ пройдена. Виправте помилки, перш ніж завершувати задачу.
+
+behave --dry-run:
+features/checkout.feature  _
+
+You can implement step definitions for undefined steps with these snippets:
+
+@when(u'the user adds "Sauce Labs Backpack" to the cart')
+def step_impl(context):
+    raise NotImplementedError(u'STEP: When the user adds "Sauce Labs Backpack" to the cart')
+
+@then(u'the order is completed')
+def step_impl(context):
+    raise NotImplementedError(u'STEP: Then the order is completed')
+
+exit code: 2

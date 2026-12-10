@@ -1,0 +1,24 @@
+# Git-хуки: ті самі детерміновані перевірки, що й хуки агента,
+# але для будь-якого коміту (людини чи ШІ).
+# Встановлення: pip install pre-commit && pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: block-secrets
+        name: Блокування секретів у коді
+        entry: python .claude/hooks/precommit_secrets.py
+        language: system
+        types: [python]
+
+      - id: lint-and-qa-antipatterns
+        name: flake8 + заборонені QA-патерни (time.sleep, локатори в тестах)
+        entry: python .claude/hooks/lint_and_check.py
+        language: system
+        types: [python]
+
+      - id: run-affected-tests
+        name: Запуск змінених тестів / behave --dry-run
+        entry: python .claude/hooks/run_affected_tests.py --staged
+        language: system
+        pass_filenames: false
+        always_run: true

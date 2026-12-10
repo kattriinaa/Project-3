@@ -1,0 +1,17 @@
+$ # Агент записав tests/ui/test_sort_demo.py (PostToolUse → lint_and_check.py)
+import time
+
+from selenium.webdriver.common.by import By
+
+
+def test_sort_price(logged_in):
+    logged_in.sort_by("lohi")
+    time.sleep(2)
+    prices = logged_in.driver.find_elements(By.CLASS_NAME, "inventory_item_price")
+    print(prices)
+$ python .claude/hooks/lint_and_check.py < event.json
+[lint_and_check] tests/ui/test_sort_demo.py:
+  - time.sleep() заборонено в UI-коді — використовуйте WebDriverWait (методи BasePage).
+  - Локатори в тесті — перенесіть їх у Page Object.
+  - Тести без assert: test_sort_price
+exit code: 2

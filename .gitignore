@@ -1,0 +1,27 @@
+# Віртуальні оточення
+venv/
+.venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Звіти
+reports/*
+!reports/.gitkeep
+allure-results/
+allure-report/
+
+# ОС
+.DS_Store
+Thumbs.db
+
+# Секрети
+.env
+.claude/settings.local.json

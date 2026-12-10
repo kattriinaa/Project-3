@@ -1,0 +1,8 @@
+selenium==4.27.1
+requests==2.32.3
+pytest==8.3.4
+allure-pytest==2.13.5
+allure-behave==2.13.5
+behave==1.2.6
+flake8==7.1.1
+pre-commit==4.0.1

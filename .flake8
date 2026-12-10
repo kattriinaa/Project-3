@@ -1,0 +1,4 @@
+[flake8]
+# PEP 8 дозволяє командам домовлятися про довжину рядка до 99 символів
+max-line-length = 99
+exclude = venv, .venv, .git, __pycache__, reports
